@@ -31,45 +31,49 @@ def main() -> None:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("eval_results/sequential/table_a5_reproduction.csv"),
         help="CSV path for the sequential UA/RA table.",
     )
+    parser.add_argument("--methods", nargs="+", choices=METHODS, default=METHODS)
+    parser.add_argument("--styles", nargs="+", default=REQUESTS)
+    parser.add_argument("--steps", nargs="+", type=int, help="Checkpoint numbers to summarize.")
     args = parser.parse_args()
+    steps = args.steps or list(range(1, len(args.styles) + 1))
+    if any(step < 1 or step > len(args.styles) for step in steps):
+        parser.error("--steps must be within the style sequence")
+    output = args.output or args.eval_root / "table_a5_reproduction.csv"
 
     rows = []
-    for method in METHODS:
+    for method in args.methods:
         style_by_step = []
         object_by_step = []
-        for step in range(1, 7):
+        for step in steps:
             step_dir = args.eval_root / method / f"step_{step:02d}" / "accuracy"
             style_by_step.append(load_accuracy(step_dir / "style" / "result.pth"))
             object_by_step.append(load_accuracy(step_dir / "object" / "result.pth"))
 
-        for target_idx, target in enumerate(REQUESTS):
-            values = [""] * 6
-            for step_idx in range(target_idx, 6):
-                values[step_idx] = round((1.0 - style_by_step[step_idx][target]) * 100.0, 2)
+        for target_idx, target in enumerate(args.styles):
+            values = [round((1.0 - acc[target]) * 100.0, 2) if step > target_idx else ""
+                      for step, acc in zip(steps, style_by_step)]
             rows.append([method, "UA", target, *values])
 
         ra_values = []
-        for step_idx in range(6):
+        for step, style_accs, object_accs in zip(steps, style_by_step, object_by_step):
             retained_style_accs = [
-                acc for name, acc in style_by_step[step_idx].items() if name not in REQUESTS
+                acc for name, acc in style_accs.items() if name not in args.styles
             ]
-            object_accs = list(object_by_step[step_idx].values())
             if not retained_style_accs or not object_accs:
-                raise ValueError(f"Empty accuracy results: {method}, step {step_idx + 1}")
+                raise ValueError(f"Empty accuracy results: {method}, step {step}")
             style_ra = sum(retained_style_accs) / len(retained_style_accs)
-            object_ra = sum(object_accs) / len(object_accs)
+            object_ra = sum(object_accs.values()) / len(object_accs)
             ra_values.append(round((style_ra + object_ra) * 50.0, 2))
         rows.append([method, "RA", "all retained concepts", *ra_values])
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("w", newline="") as handle:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("w", newline="") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["method", "metric", "request", *[f"T{n}" for n in range(1, 7)]])
+        writer.writerow(["method", "metric", "request", *[f"T{n}" for n in steps]])
         writer.writerows(rows)
-    print(f"Wrote {args.output}")
+    print(f"Wrote {output}")
 
 
 if __name__ == "__main__":

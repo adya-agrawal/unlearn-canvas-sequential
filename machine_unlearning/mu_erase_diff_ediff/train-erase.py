@@ -10,6 +10,8 @@ sys.path.append('.')
 import argparse
 from dataset import setup_model, setup_forget_style_data
 from constants.const import theme_available, class_available
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from sequential_loss import SequentialLoss
 
 import gc
 from timm.utils import AverageMeter
@@ -90,6 +92,7 @@ def style_removal(forget_data_dir, remain_data_dir, output_dir, config_path, ckp
     model.train()
     optimizer = torch.optim.Adam(parameters, lr=lr)
     criteria = torch.nn.MSELoss()
+    sequential_loss = SequentialLoss(model, config_path, ckpt_path, forget_data_dir, remain_dl, image_size, parameters)
 
     # TRAINING CODE
     for epoch in range(epochs):
@@ -194,6 +197,7 @@ def style_removal(forget_data_dir, remain_data_dir, output_dir, config_path, ckp
 
                     total_loss = remain_loss + alpha * q_loss
                     total_loss.backward()
+                    sequential_loss.backward()
                     optimizer.step()
 
             time.set_description('Epoch %i' % epoch)

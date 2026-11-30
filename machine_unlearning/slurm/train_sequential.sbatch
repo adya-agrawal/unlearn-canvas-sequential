@@ -16,18 +16,20 @@ export PYTHONNOUSERSITE=1 WANDB_MODE="${WANDB_MODE:-offline}"
 PROJECT_ROOT="${PROJECT_ROOT:-$SLURM_SUBMIT_DIR}"
 BASE_CKPT="${BASE_CKPT:-$PROJECT_ROOT/machine_unlearning/ckpts/compvis/style50/compvis.ckpt}"
 RESULTS_ROOT="${RESULTS_ROOT:-$PROJECT_ROOT/machine_unlearning/results/sequential}"
-REQUESTS=(Abstractionism Byzantine Cartoon Cold_Warm Ukiyoe Van_Gogh)
+export STYLE_SEQUENCE="${STYLE_SEQUENCE:-Abstractionism Byzantine Cartoon Cold_Warm Ukiyoe Van_Gogh}" BASE_CKPT
+read -r -a REQUESTS <<< "$STYLE_SEQUENCE"
 
 if [[ ! -f "$BASE_CKPT" || ! -f "$PROJECT_ROOT/data/quick-canvas-benchmark/Abstractionism/Architectures/1.jpg" ]]; then
   echo "Missing base checkpoint or training images. Set BASE_CKPT and PROJECT_ROOT." >&2
   exit 2
 fi
-if [[ ! "${METHOD:-}" =~ ^(esd|salun|ediff)$ || ! "${STEP:-}" =~ ^[1-6]$ ]]; then
-  echo "Set METHOD=esd|salun|ediff and STEP=1..6." >&2
+if [[ ! "${METHOD:-}" =~ ^(esd|salun|ediff)$ || ! "${STEP:-}" =~ ^[1-9][0-9]*$ ]] || (( STEP > ${#REQUESTS[@]} )); then
+  echo "Set METHOD=esd|salun|ediff and STEP within STYLE_SEQUENCE." >&2
   exit 2
 fi
 
 idx=$((STEP - 1))
+export PAST_STYLES="${REQUESTS[*]:0:idx}"
 theme="${REQUESTS[$idx]}"
 step_dir=$(printf '%s/%s/step_%02d' "$RESULTS_ROOT" "$METHOD" "$STEP")
 input_ckpt="$BASE_CKPT"

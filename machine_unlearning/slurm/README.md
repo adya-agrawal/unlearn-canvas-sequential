@@ -109,3 +109,29 @@ python quantitative/summarize_sequential.py
 ```
 
 The CSV is `machine_unlearning/evaluation/eval_results/sequential/table_a5_reproduction.csv`; accuracy results are also saved per method and step under `eval_results/sequential/<method>/step_XX/accuracy/`.
+
+## Replay and anchor experiments
+
+Use the asset exports above. Run from the repository root on ICE.
+
+```bash
+for variant in anchor both replay; do
+  PARALLEL_EVAL=1 bash machine_unlearning/slurm/submit_sequential.sh "$variant" || break
+done
+```
+
+Each run trains SalUn and EraseDiff with 0.5 for each enabled term and saves checkpoints and evaluations under `sequential_<variant>`. Use `previous`, `narrow`, or `weights` for the anchor controls. Use `METHODS=salun` for just SalUn. For a separate tuning run, give the sequence and a unique output name.
+
+With `PARALLEL_EVAL=1`, each checkpoint releases five independent seed jobs as soon as it is saved. The scoring job starts when that checkpoint's five jobs finish and writes the usual five-seed metrics. Use `EVAL_STEPS='1 2 6'` to select checkpoints with parallel evaluation. To see scores as they arrive, look for `accuracy/object/result.pth` under each run's evaluation directory.
+
+```bash
+RUN_NAME=tune_monet_sketch STYLE_SEQUENCE='Monet Sketch' ANCHOR_WEIGHT=0.25 REPLAY_WEIGHT=0.5 bash machine_unlearning/slurm/submit_sequential.sh both
+python machine_unlearning/evaluation/quantitative/summarize_sequential.py --eval-root machine_unlearning/evaluation/eval_results/tune_monet_sketch --methods salun ediff --styles Monet Sketch
+```
+
+To re-evaluate only SalUn T1 and T6 from the existing baseline checkpoints, use the original checkpoint directory and a new evaluation directory.
+
+```bash
+METHODS=salun EVAL_ONLY=1 EVAL_ARRAY=0,5 RUN_NAME=sequential_salun_check RESULTS_ROOT="$PWD/machine_unlearning/results/sequential" bash machine_unlearning/slurm/submit_sequential.sh
+python machine_unlearning/evaluation/quantitative/summarize_sequential.py --eval-root machine_unlearning/evaluation/eval_results/sequential_salun_check --methods salun --steps 1 6
+```
