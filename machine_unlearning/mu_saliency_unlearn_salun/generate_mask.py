@@ -1,5 +1,6 @@
 import torch
 import os
+import sys
 from tqdm import tqdm
 import numpy as np
 import matplotlib.pyplot as plt
@@ -8,6 +9,9 @@ import argparse
 from dataset import setup_model, setup_forget_style_data
 
 from constants.const import theme_available, class_available
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from checkpoint_io import save_checkpoint, saved_checkpoint_exists
 
 def moving_average(a, n=3) :
     ret = np.cumsum(a, dtype=float)
@@ -90,7 +94,6 @@ def generate_forget_style_mask(prompt, output_dir, forget_data_dir, remain_data_
     for name, param in model.model.diffusion_model.named_parameters():
         gradients[name] = torch.abs(gradients[name])
 
-    sorted_dict_positions = {}
     hard_dict = {}
 
     # Concatenate all tensors into a single tensor
@@ -106,20 +109,11 @@ def generate_forget_style_mask(prompt, output_dir, forget_data_dir, remain_data_
     start_index = 0
     for key, tensor in gradients.items():
         num_elements = tensor.numel()
-        # tensor_positions = positions[start_index: start_index + num_elements]
         tensor_ranks = ranks[start_index: start_index + num_elements]
-
-        sorted_positions = tensor_ranks.reshape(tensor.shape)
-        sorted_dict_positions[key] = sorted_positions
-
-        # Set the corresponding elements to 1
-        threshold_tensor = torch.zeros_like(tensor_ranks)
-        threshold_tensor[tensor_ranks < threshold_index] = 1
-        threshold_tensor = threshold_tensor.reshape(tensor.shape)
-        hard_dict[key] = threshold_tensor
+        hard_dict[key] = (tensor_ranks < threshold_index).reshape(tensor.shape)
         start_index += num_elements
 
-    torch.save(hard_dict, os.path.join(output_dir, f'{threshold}.pt'))
+    save_checkpoint(hard_dict, os.path.join(output_dir, f'{threshold}.pt'))
 
 
 if __name__ == '__main__':
@@ -144,7 +138,7 @@ if __name__ == '__main__':
     output_dir = os.path.join(args.output_dir, args.theme)
     os.makedirs(output_dir, exist_ok=True)
 
-    if os.path.exists(os.path.join(output_dir, f'{args.threshold}.pt')):
+    if saved_checkpoint_exists(os.path.join(output_dir, f'{args.threshold}.pt')):
         print(f"Mask for threshold {args.threshold} already exists. Skipping.")
         exit(0)
 

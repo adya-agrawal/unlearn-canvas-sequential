@@ -36,6 +36,42 @@ export STYLE_CLASSIFIER OBJECT_CLASSIFIER
 cd "$PROJECT_ROOT"
 slurm=machine_unlearning/slurm
 mkdir -p "$slurm/logs"
+completed_jobs() {
+  local id state
+  local -a ids
+  IFS=: read -r -a ids <<< "$1"
+  for id in "${ids[@]}"; do
+    state=$(sacct -X -n -P -j "$id" -o State | sort -u) || return 1
+    [[ "$state" == COMPLETED ]] || return 1
+  done
+}
+submit_job() (
+  local job errors output i dropped
+  local -a args=("$@")
+  errors=$(mktemp)
+  trap 'rm -f "$errors"' EXIT
+  while ! job=$(sbatch "${args[@]}" 2>"$errors"); do
+    output=$(<"$errors")
+    if [[ "$output" == *QOSMaxSubmitJobPerUserLimit* ]]; then
+      echo 'ICE submit limit reached. Retrying in 60 seconds.' >&2
+      sleep 60
+    elif [[ "$output" == *[Dd]ependency* ]]; then
+      dropped=0
+      for i in "${!args[@]}"; do
+        if [[ "${args[$i]}" == --dependency=afterok:* ]] && completed_jobs "${args[$i]#--dependency=afterok:}"; then
+          unset 'args[i]'
+          dropped=1
+        fi
+      done
+      (( dropped )) || { printf '%s\n' "$output" >&2; return 1; }
+    else
+      printf '%s\n' "$output" >&2
+      return 1
+    fi
+  done
+  cat "$errors" >&2
+  printf '%s\n' "$job"
+)
 if [[ ${PARALLEL_EVAL:-0} == 1 ]]; then
   if [[ -n ${EVAL_ARRAY:-} ]]; then
     echo 'Use EVAL_STEPS (space-separated, one-based) with PARALLEL_EVAL.' >&2
@@ -61,15 +97,15 @@ for method_idx in "${!methods[@]}"; do
   for step in "${!requests[@]}"; do
     step_number=$((step + 1))
     if [[ ${EVAL_ONLY:-0} != 1 ]]; then
-      job=$(METHOD="$method" STEP="$step_number" sbatch --parsable ${dependency:+--dependency="$dependency"} "$slurm/train_sequential.sbatch")
+      job=$(METHOD="$method" STEP="$step_number" submit_job --parsable ${dependency:+--dependency="$dependency"} "$slurm/train_sequential.sbatch")
       job=${job%%;*}
       dependency="afterok:$job"
       echo "Submitted $method step $step_number as $job"
     fi
     if [[ ${PARALLEL_EVAL:-0} == 1 && ( -z ${EVAL_STEPS:-} || " $EVAL_STEPS " == *" $step_number "* ) ]]; then
       task_id=$((method_idx * ${#requests[@]} + step))
-      samples=$(EVAL_STAGE=sample EVAL_TASK_ID="$task_id" sbatch --parsable ${dependency:+--dependency="$dependency"} --job-name=uc_seq_sample --array="0-$((${#seeds[@]} - 1))" --time=03:00:00 "$slurm/evaluate_sequential.sbatch")
-      score=$(EVAL_STAGE=score EVAL_TASK_ID="$task_id" sbatch --parsable --dependency="afterok:${samples%%;*}" --job-name=uc_seq_score --array="$task_id" --time=01:00:00 "$slurm/evaluate_sequential.sbatch")
+      samples=$(EVAL_STAGE=sample EVAL_TASK_ID="$task_id" submit_job --parsable ${dependency:+--dependency="$dependency"} --job-name=uc_seq_sample --array="0-$((${#seeds[@]} - 1))" --time=03:00:00 "$slurm/evaluate_sequential.sbatch")
+      score=$(EVAL_STAGE=score EVAL_TASK_ID="$task_id" submit_job --parsable --dependency="afterok:${samples%%;*}" --job-name=uc_seq_score --array="$task_id" --time=01:00:00 "$slurm/evaluate_sequential.sbatch")
       echo "Submitted $method step $step_number seed array $samples and score $score"
     fi
   done
@@ -81,5 +117,5 @@ if [[ ${EVAL_ONLY:-0} != 1 ]]; then
   dependency="afterok:$(IFS=:; echo "${dependencies[*]}")"
 fi
 last_task=$((${#methods[@]} * ${#requests[@]} - 1))
-job=$(sbatch --parsable ${dependency:+--dependency="$dependency"} --array="${EVAL_ARRAY:-0-$last_task%1}" "$slurm/evaluate_sequential.sbatch")
+job=$(submit_job --parsable ${dependency:+--dependency="$dependency"} --array="${EVAL_ARRAY:-0-$last_task%1}" "$slurm/evaluate_sequential.sbatch")
 echo "Submitted evaluation array as $job"

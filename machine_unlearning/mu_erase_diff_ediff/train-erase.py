@@ -11,6 +11,7 @@ import argparse
 from dataset import setup_model, setup_forget_style_data
 from constants.const import theme_available, class_available
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from checkpoint_io import save_checkpoint
 from sequential_loss import SequentialLoss
 
 import gc
@@ -241,4 +242,4 @@ if __name__ == '__main__':
                   train_method=args.train_method, epochs=args.epochs, ckpt_path=args.ckpt_path, alpha=args.alpha,
                   K_steps=args.K_steps, device=device)
 
-    torch.save({"state_dict": model.state_dict()}, os.path.join(output_dir, "sd.ckpt"))
+    save_checkpoint({"state_dict": model.state_dict()}, os.path.join(output_dir, "sd.ckpt"))

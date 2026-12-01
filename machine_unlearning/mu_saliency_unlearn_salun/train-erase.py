@@ -9,6 +9,7 @@ import argparse
 from dataset import setup_model, setup_forget_style_data
 from constants.const import theme_available, class_available
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from checkpoint_io import save_checkpoint, saved_checkpoint_exists
 from sequential_loss import SequentialLoss
 
 def style_removal(forget_data_dir, remain_data_dir, output_dir, config_path, ckpt_path, mask_path,
@@ -166,7 +167,8 @@ if __name__ == '__main__':
     mask_path = os.path.join(args.input_dir, args.theme, f"{args.threshold}.pt")
     assert os.path.isfile(mask_path), "mask not found"
 
-    if os.path.exists(os.path.join(output_dir, f"sd_{args.threshold}.ckpt")):
+    checkpoint_path = os.path.join(output_dir, f"sd_{args.threshold}.ckpt")
+    if saved_checkpoint_exists(checkpoint_path):
         print("model already exists")
         exit(0)
 
@@ -174,4 +176,4 @@ if __name__ == '__main__':
                   train_method=args.train_method, epochs=args.epochs, ckpt_path=args.ckpt_path, alpha=args.alpha,
                   mask_path=mask_path, device=device)
 
-    torch.save({"state_dict": model.state_dict()}, os.path.join(output_dir, f"sd_{args.threshold}.ckpt"))
+    save_checkpoint({"state_dict": model.state_dict()}, checkpoint_path)
