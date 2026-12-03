@@ -1,0 +1,24 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-02-2026 01:41:55
+Job ID:    7472341
+User ID:   amahesh40
+Account:   coc
+Job name:  salun_anchor
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+NVIDIA L40S, 46068 MiB
+[2026-12-02 01:41:55] anchor step 1 start
+salun step 1: Abstractionism
+---------------------------------------
+Begin Slurm Epilog: Dec-02-2026 01:43:34
+Job ID:        7472341
+User ID:       amahesh40
+Account:       coc
+Job name:      salun_anchor
+Resources:     cpu=4,gres/gpu:l40s=1,mem=64G,node=1
+Rsrc Used:     cput=00:06:52,vmem=0,walltime=00:01:43,mem=748052K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-27-0
+---------------------------------------

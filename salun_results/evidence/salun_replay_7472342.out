@@ -1,0 +1,24 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-02-2026 02:45:45
+Job ID:    7472342
+User ID:   amahesh40
+Account:   coc
+Job name:  salun_replay
+Partition: ice-bw-gpu
+QOS:       coc-ice
+---------------------------------------
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+[2026-12-02 02:45:45] replay step 1 start
+salun step 1: Abstractionism
+---------------------------------------
+Begin Slurm Epilog: Dec-02-2026 02:47:35
+Job ID:        7472342
+User ID:       amahesh40
+Account:       coc
+Job name:      salun_replay
+Resources:     cpu=4,gres/gpu:rtx_pro_6000_blackwell=1,mem=64G,node=1
+Rsrc Used:     cput=00:07:32,vmem=0,walltime=00:01:53,mem=747932K,energy_used=0
+Partition:     ice-bw-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-02-003-31-0
+---------------------------------------

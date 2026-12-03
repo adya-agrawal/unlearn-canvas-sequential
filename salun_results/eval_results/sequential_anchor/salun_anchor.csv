@@ -1,0 +1,8 @@
+method,metric,request,T1,T2,T3,T4,T5,T6
+salun,UA,Abstractionism,69.0,62.0,45.0,34.0,33.0,43.0
+salun,UA,Byzantine,,58.0,44.0,34.0,37.0,41.0
+salun,UA,Cartoon,,,23.0,16.0,22.0,26.0
+salun,UA,Cold_Warm,,,,20.0,20.0,23.0
+salun,UA,Ukiyoe,,,,,57.0,47.0
+salun,UA,Van_Gogh,,,,,,17.0
+salun,RA,all retained concepts,92.22,93.21,92.71,92.8,91.87,90.55

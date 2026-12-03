@@ -1,0 +1,238 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-02-2026 11:27:21
+Job ID:    7483082
+User ID:   amahesh40
+Account:   coc
+Job name:  salun_anchor
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+NVIDIA L40S, 46068 MiB
+[2026-12-02 11:27:21] anchor step 1 start
+salun step 1: Abstractionism
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+15
+['An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.']
+['An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.']
+['An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.']
+['An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.']
+['An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.']
+['An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.']
+['An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.']
+['An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.']
+['An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.']
+['An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.']
+['An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.']
+['An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.']
+['An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.']
+['An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.']
+['An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.', 'An image in Abstractionism Style.']
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+15
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+[2026-12-02 11:38:13] anchor step 1 DONE
+[2026-12-02 11:38:13] anchor step 2 start
+salun step 2: Byzantine
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+15
+['An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.']
+['An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.']
+['An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.']
+['An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.']
+['An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.']
+['An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.']
+['An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.']
+['An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.']
+['An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.']
+['An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.']
+['An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.']
+['An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.']
+['An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.']
+['An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.']
+['An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.', 'An image in Byzantine Style.']
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+15
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+[2026-12-02 11:45:45] anchor step 2 DONE
+[2026-12-02 11:45:45] anchor step 3 start
+salun step 3: Cartoon
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+15
+['An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.']
+['An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.']
+['An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.']
+['An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.']
+['An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.']
+['An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.']
+['An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.']
+['An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.']
+['An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.']
+['An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.']
+['An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.']
+['An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.']
+['An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.']
+['An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.']
+['An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.', 'An image in Cartoon Style.']
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+15
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+[2026-12-02 11:53:19] anchor step 3 DONE
+[2026-12-02 11:53:19] anchor step 4 start
+salun step 4: Cold_Warm
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+15
+['An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.']
+['An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.']
+['An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.']
+['An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.']
+['An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.']
+['An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.']
+['An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.']
+['An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.']
+['An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.']
+['An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.']
+['An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.']
+['An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.']
+['An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.']
+['An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.']
+['An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.', 'An image in Cold_Warm Style.']
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+15
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+[2026-12-02 12:00:58] anchor step 4 DONE
+[2026-12-02 12:00:58] anchor step 5 start
+salun step 5: Ukiyoe
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+15
+['An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.']
+['An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.']
+['An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.']
+['An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.']
+['An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.']
+['An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.']
+['An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.']
+['An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.']
+['An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.']
+['An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.']
+['An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.']
+['An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.']
+['An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.']
+['An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.']
+['An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.', 'An image in Ukiyoe Style.']
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+15
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+[2026-12-02 12:08:32] anchor step 5 DONE
+[2026-12-02 12:08:32] anchor step 6 start
+salun step 6: Van_Gogh
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+15
+['An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.']
+['An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.']
+['An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.']
+['An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.']
+['An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.']
+['An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.']
+['An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.']
+['An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.']
+['An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.']
+['An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.']
+['An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.']
+['An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.']
+['An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.']
+['An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.']
+['An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.', 'An image in Van_Gogh Style.']
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+15
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+[2026-12-02 12:16:17] anchor step 6 DONE
+/home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/results/sequential_anchor/salun/step_01/Abstractionism/sd_0.4.ckpt
+/home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/results/sequential_anchor/salun/step_02/Byzantine/sd_0.4.ckpt
+/home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/results/sequential_anchor/salun/step_03/Cartoon/sd_0.4.ckpt
+/home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/results/sequential_anchor/salun/step_04/Cold_Warm/sd_0.4.ckpt
+/home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/results/sequential_anchor/salun/step_05/Ukiyoe/sd_0.4.ckpt
+/home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/results/sequential_anchor/salun/step_06/Van_Gogh/sd_0.4.ckpt
+---------------------------------------
+Begin Slurm Epilog: Dec-02-2026 12:16:17
+Job ID:        7483082
+User ID:       amahesh40
+Account:       coc
+Job name:      salun_anchor
+Resources:     cpu=4,gres/gpu:l40s=1,mem=64G,node=1
+Rsrc Used:     cput=03:15:56,vmem=0,walltime=00:48:59,mem=60811140K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-23-0
+---------------------------------------

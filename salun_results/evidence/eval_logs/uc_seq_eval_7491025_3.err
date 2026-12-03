@@ -1,0 +1,26 @@
+/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/lightning_fabric/__init__.py:29: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  __import__("pkg_resources").declare_namespace(__name__)
+/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/pytorch_lightning/utilities/distributed.py:258: LightningDeprecationWarning: `pytorch_lightning.utilities.distributed.rank_zero_only` has been deprecated in v1.8.1 and will be removed in v2.0.0. You can import it from `pytorch_lightning.utilities` instead.
+  rank_zero_deprecation(
+Traceback (most recent call last):
+  File "/home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/evaluation/sampling_unlearned_models/salun.py", line 110, in <module>
+    main()
+  File "/home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/evaluation/sampling_unlearned_models/salun.py", line 69, in main
+    model = load_model_from_config(config, f"{args.ckpt}")
+  File "/home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/evaluation/sampling_unlearned_models/salun.py", line 35, in load_model_from_config
+    model = instantiate_from_config(config.model)
+  File "/home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/mu_erasing_concept_esd/stable_diffusion/ldm/util.py", line 79, in instantiate_from_config
+    return get_obj_from_str(config["target"])(**config.get("params", dict()))
+  File "/home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/mu_erasing_concept_esd/stable_diffusion/ldm/models/diffusion/ddpm.py", line 515, in __init__
+    super().__init__(conditioning_key=conditioning_key, *args, **kwargs)
+  File "/home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/mu_erasing_concept_esd/stable_diffusion/ldm/models/diffusion/ddpm.py", line 115, in __init__
+    self.register_schedule(given_betas=given_betas, beta_schedule=beta_schedule, timesteps=timesteps,
+  File "/home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/mu_erasing_concept_esd/stable_diffusion/ldm/models/diffusion/ddpm.py", line 564, in register_schedule
+    super().register_schedule(given_betas, beta_schedule, timesteps, linear_start, linear_end, cosine_s)
+  File "/home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/mu_erasing_concept_esd/stable_diffusion/ldm/models/diffusion/ddpm.py", line 154, in register_schedule
+    self.register_buffer('sqrt_alphas_cumprod', to_torch(np.sqrt(alphas_cumprod)))
+RecursionError: maximum recursion depth exceeded while calling a Python object

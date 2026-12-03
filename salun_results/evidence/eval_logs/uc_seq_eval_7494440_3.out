@@ -1,0 +1,29 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-02-2026 21:20:52
+Job ID:    7495682
+User ID:   amahesh40
+Account:   coc
+Job name:  uc_seq_sample
+Partition: ice-bw-gpu
+QOS:       coc-ice
+---------------------------------------
+Loading model from /home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/results/sequential_anchor/salun/step_01/Abstractionism/sd_0.4.ckpt
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+making attention of type 'vanilla' with 512 in_channels
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+making attention of type 'vanilla' with 512 in_channels
+Saving generated images to /home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/evaluation/eval_results/sequential_anchor/salun/step_01/images
+---------------------------------------
+Begin Slurm Epilog: Dec-02-2026 23:15:36
+Job ID:        7495682
+Array Job ID:  7494440_3
+User ID:       amahesh40
+Account:       coc
+Job name:      uc_seq_sample
+Resources:     cpu=4,gres/gpu:rtx_pro_6000_blackwell=1,mem=100G,node=1
+Rsrc Used:     cput=07:38:56,vmem=0,walltime=01:54:44,mem=10650120K,energy_used=0
+Partition:     ice-bw-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-020-34-0
+---------------------------------------

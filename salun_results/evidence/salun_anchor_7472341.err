@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "/storage/ice1/6/3/amahesh40/unlearn-canvas-sequential/machine_unlearning/mu_saliency_unlearn_salun/generate_mask.py", line 9, in <module>
+    from dataset import setup_model, setup_forget_style_data
+  File "/storage/ice1/6/3/amahesh40/unlearn-canvas-sequential/machine_unlearning/mu_saliency_unlearn_salun/dataset.py", line 6, in <module>
+    import torchvision.transforms as torch_transforms
+  File "/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/torchvision/__init__.py", line 10, in <module>
+    from torchvision import _meta_registrations, datasets, io, models, ops, transforms, utils  # usort:skip
+  File "/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/torchvision/models/__init__.py", line 2, in <module>
+    from .convnext import *
+  File "/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/torchvision/models/convnext.py", line 8, in <module>
+    from ..ops.misc import Conv2dNormActivation, Permute
+  File "/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/torchvision/ops/__init__.py", line 23, in <module>
+    from .poolers import MultiScaleRoIAlign
+  File "/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/torchvision/ops/poolers.py", line 10, in <module>
+    from .roi_align import roi_align
+  File "/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/torchvision/ops/roi_align.py", line 7, in <module>
+    from torch._dynamo.utils import is_compile_supported
+  File "/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/torch/_dynamo/__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/torch/_dynamo/convert_frame.py", line 52, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/torch/_dynamo/symbolic_convert.py", line 52, in <module>
+    from torch._dynamo.exc import TensorifyScalarRestartAnalysis
+  File "/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/torch/_dynamo/exc.py", line 41, in <module>
+    from .utils import counters
+  File "/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/torch/_dynamo/utils.py", line 69, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/torch/fx/experimental/symbolic_shapes.py", line 67, in <module>
+    from torch.utils._sympy.functions import (
+  File "/home/hice1/amahesh40/scratch/conda_envs/salun/lib/python3.10/site-packages/torch/utils/_sympy/functions.py", line 9, in <module>
+    import sympy
+ModuleNotFoundError: No module named 'sympy'

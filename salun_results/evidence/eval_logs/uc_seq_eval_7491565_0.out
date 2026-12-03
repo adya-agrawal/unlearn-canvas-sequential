@@ -1,0 +1,25 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-02-2026 18:22:52
+Job ID:    7492424
+User ID:   amahesh40
+Account:   coc
+Job name:  uc_seq_sample
+Partition: ice-bw-gpu
+QOS:       coc-ice
+---------------------------------------
+Loading model from /home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/results/sequential_both/salun/step_05/Ukiyoe/sd_0.4.ckpt
+LatentDiffusion: Running in eps-prediction mode
+DiffusionWrapper has 859.52 M params.
+---------------------------------------
+Begin Slurm Epilog: Dec-02-2026 18:23:07
+Job ID:        7492424
+Array Job ID:  7491565_0
+User ID:       amahesh40
+Account:       coc
+Job name:      uc_seq_sample
+Resources:     cpu=4,gres/gpu:rtx_pro_6000_blackwell=1,mem=100G,node=1
+Rsrc Used:     cput=00:01:00,vmem=0,walltime=00:00:15,mem=8760304K,energy_used=0
+Partition:     ice-bw-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-009-23-0
+---------------------------------------
