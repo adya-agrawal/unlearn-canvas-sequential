@@ -1,0 +1,23 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-03-2026 12:00:42
+Job ID:    7504556
+User ID:   amahesh40
+Account:   coc
+Job name:  uc_seq_score
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+Completed salun step 1 (Abstractionism): /home/hice1/amahesh40/scratch/unlearn-canvas-sequential/machine_unlearning/evaluation/eval_results/sequential_both/salun/step_01/accuracy
+---------------------------------------
+Begin Slurm Epilog: Dec-03-2026 12:04:29
+Job ID:        7504556
+Array Job ID:  7504556_0
+User ID:       amahesh40
+Account:       coc
+Job name:      uc_seq_score
+Resources:     cpu=4,gres/gpu:l40s=1,mem=100G,node=1
+Rsrc Used:     cput=00:15:08,vmem=0,walltime=00:03:47,mem=9797596K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-27-0
+---------------------------------------
