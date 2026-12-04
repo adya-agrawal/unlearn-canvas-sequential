@@ -1,0 +1,8 @@
+method,metric,request,T1,T2,T3,T4,T5,T6
+ediff,UA,Abstractionism,88.0,100.0,99.0,100.0,100.0,99.0
+ediff,UA,Byzantine,,33.0,98.0,100.0,100.0,100.0
+ediff,UA,Cartoon,,,16.0,80.0,85.0,98.0
+ediff,UA,Cold_Warm,,,,62.0,93.0,91.0
+ediff,UA,Ukiyoe,,,,,72.0,85.0
+ediff,UA,Van_Gogh,,,,,,55.0
+ediff,RA,all retained concepts,89.76,87.99,88.58,85.55,83.81,83.54
